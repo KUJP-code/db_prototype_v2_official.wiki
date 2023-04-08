@@ -3,6 +3,7 @@ I'm tired of forgetting steps every time I have to do this for something, so let
 # Prerequisites
 
 You should use Windows Terminal for this, it'll make things like auto-opening to the correct directory a lot easier later
+Ensure you have VSCode installed (on windows), with the WSL extension enabled. It will allow you to call VSCode from the Ubuntu command line but interact with it in Windows as usual.
 
 
 # Installing WSL
@@ -57,7 +58,13 @@ If it is, we're now ready to install Ruby 3.0.5, the version we're currently on 
 
 
 
+# Working on the Project
 
+From the directory which opens when you open WSL, type `cd db_prototype_v2` 
+- or just 'cd d' then hit tab for autocomplete
+Open the whole project in VSCode by entering `code .`
+- The first time you do this WSL will install VSCode server to allow you to use VSCode in windows. This will stop the project opening, just run again after the server has been installed.
+To view your changes live, just run `rails s` from the project directory
 
 
 
