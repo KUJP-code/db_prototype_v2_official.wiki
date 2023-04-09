@@ -54,6 +54,66 @@ If it is, we're now ready to install Ruby 3.0.5, the version we're currently on 
 
 # Installing PostgresQL
 
+Enter `code .` just to make VSCode install the server necessary for using it through WSL but having the GUI in Windows.
+
+## Enabling postgres to auto-run on startup
+
+Give yourself ownership of the /etc folder so you can edit the startup settings, copy the following code into /etc/wsl.conf after opening it with /etc/wsl.conf, save and close the file, then give ownership of the folder back to root using the commands in the image below, but for your username.
+```
+[boot]
+systemd=true
+```
+![image](https://user-images.githubusercontent.com/100023145/230776384-b89fa54c-2250-4dd8-82f3-eb0f3d3e2bde.png)
+Finally, exit your terminal and restart all WSL instances by opening command prompt and entering `wsl.exe --shutdown`. Then re-open your WSL terminal and continue, after verifying systemcl is working with `systemctl list-unit-files --type=service`. (It should produce a list of running services).
+
+Now we can install PG and related packages with `sudo apt install postgresql postgresql-contrib libpq-dev`
+Then set it to auto-run on startup with `sudo systemctl start postgresql.service`
+
+Create a PG role using `sudo -i -u postgres createuser --interactive`, choose yes when asked if role should be a superuser. **Role name should be the same as your linux username**.
+
+Create an associated database with `sudo -i -u postgres createdb <linux_username>`.
+
+Finally, we should secure our database. Enter the following commands in order to open the PG command prompt, set a password for your role and grant that role all privileges.
+```
+psql
+\password <role_name>
+grant all privileges on database <role_database_name> to <role_name>;
+\q
+```
+Then export the password as an ENV variable so it can be auto accessed with `echo 'export DATABASE_PASSWORD="<role_password>"' >> ~/.bashrc`
+
+# Cloning the project
+
+To connect to gitbhub we need an SSH key. Generate one with `ssh-keygen -t ed25519 -C "your_email@example.com"` (remember to actually use your email here unlike I did that one time), then mash enter until it stops prompting you.
+
+Start the SSH agent then add your key with 
+```
+eval "$(ssh-agent -s)"
+ssh-add ~/.ssh/id_ed25519
+```
+
+Read the key with `cat ~/.ssh/id_ed25519.pub` then copy it into your SSH keys on github [here](https://github.com/settings/keys).
+
+Now you can go to [the repo](https://github.com/KUJP-code/db_prototype_v2_official), click the green code button, make sure SSH is selected then copy the string below into your terminal like so
+```
+git clone git@github.com:KUJP-code/db_prototype_v2_official.git
+```
+When asked if you want to add it to the list of known hosts type yes, I promise you can trust me)
+
+
+# Setting up the project
+
+cd into the project directory with `cd db_prototype_v2`, then run `gem install bundler -v 2.4.7' to install the correct version of bundler, then run it with `bundle install`.
+
+Install a JS runtime (NodeJS) with `sudo apt-get install nodejs`.
+
+Enable the 'rails' shortcut command with `sudo apt install ruby-railties`, 
+
+Set up the test database with `rails db:prepare`.
+
+Then run `rails s` to start the server.
+
+Congrats, you're done!!
 
 
 
@@ -63,9 +123,15 @@ If it is, we're now ready to install Ruby 3.0.5, the version we're currently on 
 From the directory which opens when you open WSL, type `cd db_prototype_v2` 
 - or just 'cd d' then hit tab for autocomplete
 Open the whole project in VSCode by entering `code .`
-- The first time you do this WSL will install VSCode server to allow you to use VSCode in windows. This will stop the project opening, just run again after the server has been installed.
-To view your changes live, just run `rails s` from the project directory
+To view your changes live, just run `rails s` from the project directory and open localhost:3000/ in your browser of choice.
 
+**If you've had to pull changes from the main repo, you should probably reset the database as it's likely to have changed. Do this with:**
 
+```
+rails db:drop
+rails db:prepare
+```
+
+As a side note, if you do this a whole bunch of times your drive will start to get filled up with junk files from the image associations. You can safely remove these by deleting the entire contents of the /storage folder in the project directory, then replacing them with the minimum needed with `rails db:prepare`.
 
 
