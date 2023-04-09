@@ -1,4 +1,4 @@
-I'm tired of forgetting steps every time I have to do this for something, so let's spend a Saturday morning writing it all down!
+I'm tired of forgetting steps every time I have to do this for someone, so let's spend a Saturday morning writing it all down!
 
 # Prerequisites
 
