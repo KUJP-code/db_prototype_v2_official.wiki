@@ -123,6 +123,16 @@ Congrats, you're done!!
 From the directory which opens when you open WSL, type `cd db_prototype_v2` 
 - or just 'cd d' then hit tab for autocomplete
 Open the whole project in VSCode by entering `code .`
+
+Once you open VSCode, make sure you're on the 'Styling' branch by checking the bottom left corner.
+
+<img width="417" alt="Screenshot 2023-04-11 at 12 23 08" src="https://user-images.githubusercontent.com/100023145/231048062-4729e46c-2db1-4810-904e-52ded8a5b46d.png">
+
+If you're not, just click the name of the branch you're on and then click 'origin Styling' from the list that appears.
+
+<img width="636" alt="Screenshot 2023-04-11 at 12 23 56" src="https://user-images.githubusercontent.com/100023145/231048181-0ead7d03-af6a-4e21-8fa1-23bb23145276.png">
+
+
 To view your changes live, just run `rails s` from the project directory and open localhost:3000/ in your browser of choice.
 
 **If you've had to pull changes from the main repo, you should probably reset the database as it's likely to have changed. Do this with:**
