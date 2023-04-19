@@ -103,7 +103,7 @@ When asked if you want to add it to the list of known hosts type yes, I promise 
 
 # Setting up the project
 
-cd into the project directory with `cd db_prototype_v2`, then run `gem install bundler -v 2.4.7' to install the correct version of bundler, then run it with `bundle install`.
+cd into the project directory with `cd db_prototype_v2`, then run `gem install bundler -v 2.4.7` to install the correct version of bundler, then run it with `bundle install`.
 
 Install a JS runtime (NodeJS) with `sudo apt-get install nodejs`.
 
