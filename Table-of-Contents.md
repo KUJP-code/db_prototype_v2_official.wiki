@@ -1,1 +1,0 @@
-[Installation Guide](https://github.com/KUJP-code/db_prototype_v2_official/wiki/Installation-Guide-on-WSL)
